@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-gray-900 dark:to-slate-900;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2 bg-gray-100 dark:bg-gray-800;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500;
+  }
+}
+
+@layer components {
+  /* Gaming Buttons */
+  .btn-primary {
+    @apply px-6 py-3 rounded-2xl font-bold text-sm uppercase tracking-wider 
+           bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 
+           text-white shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 
+           transition-all duration-200 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 rounded-2xl font-bold text-sm uppercase tracking-wider 
+           border-2 border-gray-200 dark:border-gray-700 
+           bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl 
+           hover:bg-gray-50 dark:hover:bg-gray-700 
+           text-gray-900 dark:text-white shadow-lg hover:shadow-xl 
+           transform hover:-translate-y-0.5 transition-all duration-200;
+  }
+  
+  .btn-danger {
+    @apply px-6 py-3 rounded-2xl font-bold text-sm uppercase tracking-wider 
+           bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 
+           text-white shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 
+           transition-all duration-200 active:scale-95;
+  }
+  
+  /* Game Cards */
+  .game-card {
+    @apply relative bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl 
+           rounded-3xl p-8 border border-gray-200/50 dark:border-gray-700/50 
+           hover:border-gray-300/70 dark:hover:border-gray-600/70 
+           hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 
+           overflow-hidden;
+  }
+  
+  .game-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 
+             opacity-0 transition-opacity duration-300;
+  }
+
+  .game-card:hover::before {
+    @apply opacity-100;
+  }
+  
+  /* Points Display */
+  .points-display {
+    @apply font-score font-bold text-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 
+           bg-clip-text text-transparent drop-shadow-lg;
+  }
+  
+  /* Loading Skeleton */
+  .skeleton {
+    @apply bg-gray-200 dark:bg-gray-700 animate-pulse rounded-md;
+  }
+  
+  /* Modal Overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  }
+  
+  .glass {
+    @apply bg-white/10 dark:bg-black/10 backdrop-blur-xl border border-white/20 dark:border-black/20;
+  }
+}
+
+/* Responsive fixes */
+@media (max-width: 640px) {
+  .game-card {
+    @apply p-6;
+  }
+  
+  .btn-primary, .btn-secondary {
+    @apply px-4 py-2 text-sm w-full;
+  }
+}
